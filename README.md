@@ -1,4 +1,5 @@
 # Boardy Studio — Realistic Windows 11 Desktop Whiteboard
+<img width="1359" height="836" alt="image" src="https://github.com/user-attachments/assets/297679d2-e175-4175-ad99-252390fd86dd" />
 
 **Boardy Studio** is a native Windows 11 desktop whiteboard application built with **C# / .NET 10 / WPF** and Win32 DWM integration. It has **zero external NuGet dependencies** and runs hardware-accelerated directly on Windows 11.
 
