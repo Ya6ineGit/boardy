@@ -1,0 +1,85 @@
+<Window x:Class="Boardy.Views.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings &amp; Shortcuts"
+        Width="660" Height="560"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize">
+    <Border Background="#F5151921" BorderBrush="#44FFFFFF" BorderThickness="1" CornerRadius="14"
+            Effect="{StaticResource PanelShadow}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="54" />
+            </Grid.RowDefinitions>
+
+            <Border Background="#22FFFFFF" CornerRadius="14,14,0,0" MouseLeftButtonDown="Header_Drag">
+                <Grid Margin="16,0">
+                    <TextBlock Text="Boardy Studio Settings" Foreground="White" FontSize="14"
+                               FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Content="✕" Width="30" Height="30" HorizontalAlignment="Right"
+                            Style="{StaticResource ToolIconButton}" Click="Cancel_Click" />
+                </Grid>
+            </Border>
+
+            <TabControl Grid.Row="1" Margin="14,10" Background="Transparent" BorderThickness="0">
+                <TabItem Header="Workspace &amp; Toolbar">
+                    <StackPanel Margin="12">
+                        <CheckBox x:Name="AutoSaveCheck" Content="Enable automatic recovery saving" />
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,10">
+                            <TextBlock Text="Auto-save interval (seconds):" Foreground="#CBD5E1" FontSize="12" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <TextBox x:Name="IntervalBox" Style="{StaticResource DarkTextBox}" Width="64" Text="60" />
+                        </StackPanel>
+
+                        <CheckBox x:Name="SnapGridCheck" Content="Snap objects to grid while moving &amp; resizing" />
+                        <CheckBox x:Name="SmartGuidesCheck" Content="Show smart alignment guides" />
+                        <CheckBox x:Name="ShowMinimapCheck" Content="Show navigation minimap" />
+                        <CheckBox x:Name="ShowStatusBarCheck" Content="Show bottom status bar" />
+                        <CheckBox x:Name="CompactToolbarCheck" Content="Compact toolbar spacing" />
+                        <CheckBox x:Name="FramelessCheck" Content="Frameless board presentation mode" />
+
+                        <TextBlock Text="Toolbar Position" Foreground="#CBD5E1" FontSize="12" Margin="0,12,0,4" />
+                        <ComboBox x:Name="DockCombo" Style="{StaticResource DarkComboBox}" Width="180" HorizontalAlignment="Left" />
+
+                        <TextBlock Text="Window Opacity" Foreground="#CBD5E1" FontSize="12" Margin="0,12,0,2" />
+                        <Slider x:Name="OpacitySlider" Minimum="0.25" Maximum="1.0" Value="1.0" Width="280" HorizontalAlignment="Left" />
+
+                        <CheckBox x:Name="UseBoundsCheck" Content="Constrain active board with visible canvas boundary" Margin="0,12,0,2" />
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="Keyboard Shortcuts">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Edit any shortcut gesture below (e.g. Ctrl+Z, Alt+P, F11):"
+                                   Foreground="#94A3B8" FontSize="11.5" Margin="0,0,0,8" />
+                        <DataGrid x:Name="ShortcutsGrid" Grid.Row="1" AutoGenerateColumns="False"
+                                  Background="#FF11161F" Foreground="#FF0F172A" RowBackground="#FFF8FAFC"
+                                  AlternatingRowBackground="#FFE2E8F0" CanUserAddRows="False"
+                                  HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Action" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
+                                <DataGridTextColumn Header="Shortcut" Binding="{Binding Gesture}" Width="160" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <Button Grid.Row="2" Style="{StaticResource StudioPillButton}" Content="Reset Default Shortcuts"
+                                HorizontalAlignment="Left" Margin="0,8,0,0" Click="ResetShortcuts_Click" />
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="2" Background="#16FFFFFF" CornerRadius="0,0,14,14" Padding="16,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource StudioPillButton}" Content="Cancel" Width="86" Margin="0,0,8,0" Click="Cancel_Click" />
+                    <Button Style="{StaticResource StudioAccentButton}" Content="Save Settings" Width="120" Click="Save_Click" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

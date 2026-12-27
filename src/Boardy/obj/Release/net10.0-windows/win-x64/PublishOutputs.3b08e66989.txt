@@ -1,0 +1,5 @@
+d:\boardy\publish\Boardy\Boardy.exe
+d:\boardy\publish\Boardy\Boardy.dll
+d:\boardy\publish\Boardy\Boardy.deps.json
+d:\boardy\publish\Boardy\Boardy.runtimeconfig.json
+d:\boardy\publish\Boardy\Boardy.pdb

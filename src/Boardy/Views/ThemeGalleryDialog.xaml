@@ -1,0 +1,94 @@
+<Window x:Class="Boardy.Views.ThemeGalleryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Board Appearance &amp; Themes"
+        Width="860" Height="640"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize">
+    <Border Background="#F5151921" BorderBrush="#44FFFFFF" BorderThickness="1" CornerRadius="14"
+            Effect="{StaticResource PanelShadow}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="46" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="56" />
+            </Grid.RowDefinitions>
+
+            <!-- Custom Header -->
+            <Border Background="#22FFFFFF" CornerRadius="14,14,0,0" MouseLeftButtonDown="Header_Drag">
+                <Grid Margin="16,0">
+                    <TextBlock Text="Board Styles &amp; Surface Customization" Foreground="White" FontSize="14"
+                               FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Content="✕" Width="32" Height="32" HorizontalAlignment="Right"
+                            Style="{StaticResource ToolIconButton}" Click="Close_Click" />
+                </Grid>
+            </Border>
+
+            <!-- Body -->
+            <Grid Grid.Row="1" Margin="16,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="260" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Visual Theme Grid -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,14,0">
+                    <WrapPanel x:Name="ThemeGrid" />
+                </ScrollViewer>
+
+                <!-- Fine Surface Customization Panel -->
+                <Border Grid.Column="1" Background="#FF1C222D" BorderBrush="#26FFFFFF" BorderThickness="1"
+                        CornerRadius="10" Padding="14">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="SURFACE &amp; FRAME" Style="{StaticResource SectionLabel}" Margin="0,0,0,6" />
+
+                            <TextBlock Text="Frame Material" Foreground="#CBD5E1" FontSize="11.5" Margin="0,4,0,2" />
+                            <ComboBox x:Name="FrameCombo" Style="{StaticResource DarkComboBox}" SelectionChanged="Custom_Changed" />
+
+                            <TextBlock Text="Background Pattern" Foreground="#CBD5E1" FontSize="11.5" Margin="0,8,0,2" />
+                            <ComboBox x:Name="PatternCombo" Style="{StaticResource DarkComboBox}" SelectionChanged="Custom_Changed" />
+
+                            <CheckBox x:Name="ShowGridCheck" Content="Show Background Pattern / Grid" Margin="0,8,0,2"
+                                      Checked="Custom_Changed" Unchecked="Custom_Changed" />
+                            <CheckBox x:Name="ShowTrayCheck" Content="Show Physical Marker Tray"
+                                      Checked="Custom_Changed" Unchecked="Custom_Changed" />
+                            <CheckBox x:Name="ShowCornersCheck" Content="Show Corner Bracket Details"
+                                      Checked="Custom_Changed" Unchecked="Custom_Changed" />
+
+                            <TextBlock x:Name="TexLbl" Text="Texture Intensity" Foreground="#CBD5E1" FontSize="11.5" Margin="0,10,0,2" />
+                            <Slider x:Name="TextureSlider" Minimum="0" Maximum="1" Value="0.45" ValueChanged="Custom_Changed" />
+
+                            <TextBlock Text="Lighting / Gloss Reflection" Foreground="#CBD5E1" FontSize="11.5" Margin="0,6,0,2" />
+                            <Slider x:Name="GlossSlider" Minimum="0" Maximum="1" Value="0.55" ValueChanged="Custom_Changed" />
+
+                            <TextBlock Text="Surface Brightness" Foreground="#CBD5E1" FontSize="11.5" Margin="0,6,0,2" />
+                            <Slider x:Name="BrightnessSlider" Minimum="0.55" Maximum="1.35" Value="1.0" ValueChanged="Custom_Changed" />
+
+                            <TextBlock Text="Frame Thickness" Foreground="#CBD5E1" FontSize="11.5" Margin="0,6,0,2" />
+                            <Slider x:Name="FrameThickSlider" Minimum="0" Maximum="28" Value="14" ValueChanged="Custom_Changed" />
+
+                            <TextBlock Text="Board Corner Radius" Foreground="#CBD5E1" FontSize="11.5" Margin="0,6,0,2" />
+                            <Slider x:Name="CornerRadiusSlider" Minimum="0" Maximum="26" Value="12" ValueChanged="Custom_Changed" />
+
+                            <TextBlock Text="Grid Spacing" Foreground="#CBD5E1" FontSize="11.5" Margin="0,6,0,2" />
+                            <Slider x:Name="GridSpacingSlider" Minimum="14" Maximum="96" Value="32" ValueChanged="Custom_Changed" />
+
+                            <Button Style="{StaticResource StudioPillButton}" Content="Load Custom Background Image..."
+                                    Margin="0,12,0,0" Click="LoadCustomImage_Click" />
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="#16FFFFFF" CornerRadius="0,0,14,14" Padding="16,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button Style="{StaticResource StudioPillButton}" Content="Cancel" Width="90" Margin="0,0,8,0" Click="Close_Click" />
+                    <Button Style="{StaticResource StudioAccentButton}" Content="Apply Style" Width="120" Click="Apply_Click" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

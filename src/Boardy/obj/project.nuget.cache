@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "6K8mj8sYsIw=",
+  "success": true,
+  "projectFilePath": "d:\\boardy\\src\\Boardy\\Boardy.csproj",
+  "expectedPackageFiles": [
+    "d:\\boardy\\packages\\microsoft.web.webview2\\1.0.2903.40\\microsoft.web.webview2.1.0.2903.40.nupkg.sha512"
+  ],
+  "logs": []
+}
